@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>Happy Birthday, Chhotu Bhaiya!</title>
+<style>
+:root{--gold:#f4c96b;--cream:#fff4dc;--muted:#b7b9c4;--bg:#090b12;--panel:#151925;--line:#34394a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#30364b 0,#111522 34%,#090b12 72%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:24px 17px 55px}.top{text-align:center;padding:30px 8px 20px}
+.tag{display:inline-block;border:1px solid #66552f;color:var(--gold);border-radius:999px;padding:7px 13px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.02;margin:20px 0 12px;letter-spacing:-2px}
+h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:510px;margin:0 auto}
+.hero{margin:24px auto 26px;max-width:560px;position:relative;border:1px solid #565064;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #0009}
+.hero img{display:block;width:100%;max-height:510px;object-fit:cover;object-position:center 34%}
+.hero-caption{position:absolute;inset:auto 0 0;padding:48px 18px 18px;background:linear-gradient(transparent,#090b12eF);font-weight:750;font-size:22px}
+.note{background:#171b28;border:1px solid var(--line);border-radius:20px;padding:20px;margin:20px 0;text-align:center;line-height:1.7}
+.note strong{color:var(--gold)}
+.section-title{text-align:center;margin:34px 0 8px;font-size:25px}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.surprise{border:1px solid #454052;background:linear-gradient(155deg,#24283a,#111520);border-radius:18px;padding:17px 9px;min-height:142px;color:var(--cream);cursor:pointer;text-align:center;transition:.2s}
+.surprise:active{transform:scale(.97)}.surprise .emoji{font-size:33px;display:block;margin-bottom:9px}.surprise b{display:block;font-size:14px}.surprise small{display:block;color:var(--muted);margin-top:6px;font-size:11px;line-height:1.35}
+.gallery{display:none;margin-top:22px}.gallery.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.gallery-head h2{font-size:20px;margin:0}.close{border:1px solid var(--line);background:#202536;color:var(--cream);border-radius:999px;padding:8px 13px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photos img{width:100%;height:260px;object-fit:cover;border-radius:15px;border:1px solid #3a3d4c;background:#202536}
+.photos img.tall{height:340px;object-position:center}
+.footer{text-align:center;color:#898d9c;font-size:12px;margin-top:38px;line-height:1.7}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:420px){.boxes{gap:7px}.surprise{padding:14px 6px;min-height:132px}.surprise b{font-size:12px}.photos img{height:220px}.photos img.tall{height:290px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="tag">A little late • Lots of respect</div>
+    <h1>Belated Birthday,<br><span>Chhotu Bhaiya!</span> 🎂</h1>
+    <p class="sub">Wish thodi late hui… par respect aur pyaar kabhi late nahi hota! ❤️</p>
+  </header>
+
+  <section class="hero">
+    <img src="assets/boss-pose.jpg" alt="Sudhir Bhaiya standing with arms crossed">
+    <div class="hero-caption">The one and only Sudhir Bhaiya 👑</div>
+  </section>
+
+  <section class="note">
+    <strong>Ek chhoti si baat, bade bhai ke naam…</strong><br>
+    Masti apni jagah, par respect hamesha top par. Aap jaise bade bhai ka saath milna lucky wali baat hai. Hamesha khush raho, healthy raho aur apni smile aise hi banaye rakho. ❤️
+  </section>
+
+  <h2 class="section-title">🎁 Open your surprises</h2>
+  <p class="hint">Har box par tap karo — andar kuch alag hai!</p>
+  <section class="boxes">
+    <button class="surprise" onclick="openGallery('swag')"><span class="emoji">😎</span><b>Bhaiya Ka Swag</b><small>Style aur pose wali pics</small></button>
+    <button class="surprise" onclick="openGallery('memories')"><span class="emoji">📸</span><b>Photo Memories</b><small>Best clicks, ek jagah</small></button>
+    <button class="surprise" onclick="openGallery('respect')"><span class="emoji">👑</span><b>Respect Box</b><small>Special bhai, special clicks</small></button>
+  </section>
+
+  <section class="gallery" id="gallery" aria-live="polite">
+    <div class="gallery-head"><h2 id="galleryTitle">Your photos</h2><button class="close" onclick="closeGallery()">✕ Close</button></div>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <section class="note" style="margin-top:28px">
+    <strong>Ek late-wish confession:</strong> Sorry Bhaiya, birthday wish karne mein late ho gaya… date hi miss kar di! 😂❤️<br>
+    Par aapke liye respect aur pyaar hamesha on-time hai. Belated Happy Birthday, Sudhir Bhaiya! 👑
+  </section>
+  <footer class="footer">Made with respect, masti & lots of love<br>— Suraj ❤️</footer>
+</main>
+<script>
+const sets = {
+ swag: {title:"😎 Bhaiya Ka Swag", pics:["assets/side-look.jpg","assets/road-look.jpg"]},
+ memories: {title:"📸 Photo Memories", pics:["assets/road-look.jpg","assets/side-look.jpg","assets/classic-look.jpg","assets/boss-pose.jpg"]},
+ respect: {title:"👑 Respect Box", pics:["assets/boss-pose.jpg","assets/classic-look.jpg"]}
+};
+function openGallery(key){
+ const set=sets[key], gallery=document.getElementById('gallery'), photos=document.getElementById('photos');
+ document.getElementById('galleryTitle').textContent=set.title;
+ photos.innerHTML=set.pics.map((src,i)=>`<img src="${src}" alt="Sudhir Bhaiya photo ${i+1}" class="${i===0?'tall':''}" loading="lazy">`).join('');
+ gallery.classList.add('show');
+ gallery.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeGallery(){document.getElementById('gallery').classList.remove('show')}
+</script>
+</body>
+</html>
